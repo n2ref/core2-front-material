@@ -13,16 +13,73 @@ var Core2 = {
 		setAngles : function() {
 
 			$('.menu-module, .menu-module-selected').each(function(){
-				var module = $(this).attr('id').substr(7);
+				var $li    = $(this);
+				var module = $li.attr('id').substr(7);
 				if ($('li[id^=submodule-' + module + '-]')[0]) {
 
-					if ($(this).hasClass('menu-module-selected')) {
-						$(this).find('>a').append('<span class="nav-second-level-toggle fa"></span>');
-					} else {
-						$(this).find('>a').append('<span class="nav-second-level-toggle fa fa-angle-right"></span>');
-					}
+					var $toggle = $('<span class="nav-second-level-toggle fa fa-angle-right"></span>');
+
+					$toggle.on('click', function (e) {
+						Core2.menu.toggleSubmodules(e, $li);
+					});
+
+					$li.find('>a').append($toggle);
 				}
 			});
+		},
+
+
+		/**
+		 * Наполнение контейнера субмодулей модуля ссылками из скрытого списка.
+		 * @param {jQuery} $li элемент модуля
+		 * @returns {jQuery} контейнер .module-submodules
+		 */
+		_fillSubmodules : function($li) {
+
+			var module     = $li.attr('id').substr(7);
+			var $container = $li.find('.module-submodules').empty();
+
+			$('#menu-submodules > li[id^=submodule-' + module + '-]').each(function(){
+				if (Core2.menu.searchText && $(this).data('filtered-out')) {
+					return;
+				}
+				$container.append($(this).find('>a').clone());
+			});
+
+			return $container;
+		},
+
+
+		/**
+		 * Разворачивание/сворачивание субмодулей модуля по клику на стрелочку.
+		 * В мобильном виде клик по стрелочке только переключает список субмодулей,
+		 * клик по самому модулю или субмодулю открывает его.
+		 * @param {Event}  e
+		 * @param {jQuery} $li элемент модуля
+		 */
+		toggleSubmodules : function(e, $li) {
+
+			if ($(window).width() >= 768) {
+				return;
+			}
+
+			e.preventDefault();
+			e.stopPropagation();
+
+			var $container = $li.find('.module-submodules');
+			var $toggle    = $li.find('>a > .nav-second-level-toggle');
+
+			if ( ! $container.children('a').length) {
+				$container = Core2.menu._fillSubmodules($li);
+			}
+
+			if ($container.is(':visible')) {
+				$container.hide();
+				$toggle.removeClass('fa-angle-down').addClass('fa-angle-right');
+			} else {
+				$container.show();
+				$toggle.removeClass('fa-angle-right').addClass('fa-angle-down');
+			}
 		},
 
 		/**
@@ -155,7 +212,7 @@ var Core2 = {
 		 */
 		_changeRoot: function(obj, to, actionSelect) {
 
-			$('#menu-wrapper .module-submodules').empty();
+			$('#menu-wrapper .module-submodules').empty().hide();
 			$('#menu-submodules').hide();
 
 			var parent = $('#menu-modules')[0];
@@ -163,7 +220,7 @@ var Core2 = {
 				if (parent.childNodes[i].nodeName === 'LI') {
 					parent.childNodes[i].className = 'menu-module';
 
-					$(parent.childNodes[i]).find('.nav-second-level-toggle').addClass('fa-angle-right');
+					$(parent.childNodes[i]).find('.nav-second-level-toggle').removeClass('fa-angle-down').addClass('fa-angle-right');
 
 					if (parent.childNodes[i] === obj) {
 						parent.childNodes[i].className = 'menu-module-selected';
@@ -205,12 +262,15 @@ var Core2 = {
 
 						if (issetSubmodules) {
 							$(parent.childNodes[i]).addClass('module-isset-submodules');
-							$(parent.childNodes[i]).find('.nav-second-level-toggle').removeClass('fa-angle-right');
-							if ($(window).width() < 768 || ! $('.s-toggle')[0]) {
-								$(parent.childNodes[i]).find('.module-submodules').show()
+							if ($(window).width() >= 768) {
+								$(parent.childNodes[i]).find('.nav-second-level-toggle').removeClass('fa-angle-right');
+								if ( ! $('.s-toggle')[0]) {
+									$(parent.childNodes[i]).find('.module-submodules').show();
+								}
 							}
 						} else {
 							$(parent.childNodes[i]).removeClass('module-isset-submodules');
+							$(parent.childNodes[i]).find('.nav-second-level-toggle').removeClass('fa-angle-down').addClass('fa-angle-right');
 							$(parent.childNodes[i]).find('.module-submodules').hide();
 						}
 					}

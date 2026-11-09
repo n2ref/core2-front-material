@@ -475,6 +475,26 @@ a {color: #337AB7}
         width: min-content;
         min-width: 100%;
     }
+    #menu-modules .menu-module > a,
+    #menu-modules .menu-module-selected > a {
+        padding-right: 44px;
+    }
+    #menu-modules .nav-second-level-toggle {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0;
+        width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: #dae5eb;
+        cursor: pointer;
+    }
+    #menu-modules .module-submodules {
+        background-color: #00000026;
+    }
     .nav > li.nav-settings > a,
     .nav > li.nav-billing > a,
     .nav > li.nav-messages > a,
