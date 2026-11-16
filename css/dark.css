@@ -82,7 +82,6 @@ html.dark .feedBackMessage { background-color: #2d2d2d; }
 html.dark .editHintTable { background-color: #3a2d1a; }
 html.dark .installError { color: #ff6b6b; }
 html.dark .requiredStar { color: #ff6b6b; }
-html.dark .showFilterIcon, html.dark .clearFilterIcon, html.dark .columnFilterIcon, html.dark .columnTemplatesIcon { filter: invert(1); }
 html.dark .fileupload-file-readonly { border-bottom-color: #444; }
 html.dark .password-control .pass-1[disabled], html.dark .password-control .pass-2[disabled], html.dark .password-control .reqField[disabled] { background-color: #3a3a3a; }
 html.dark .modal-list__control .modal-list__item-delete { color: #8bc0ff; }
@@ -841,3 +840,54 @@ html.dark .core-panel.core-panel-pills-top > .core-panel-body > .core-panel-tabs
 html.dark .core-panel.core-panel-pills-bottom > .core-panel-body > .core-panel-tabs li.disabled > a,
 html.dark .core-panel.core-panel-pills-left > .core-panel-body > .core-panel-tabs li.disabled > a,
 html.dark .core-panel.core-panel-pills-right > .core-panel-body > .core-panel-tabs li.disabled > a { color: #666 !important; background-color: #252525; }
+/* ===== Bootstrap .panel ===== */
+html.dark .panel { background-color: #2d2d2d; border-color: #444; color: #e0e0e0; box-shadow: 0 1px 1px rgba(0, 0, 0, .4); }
+html.dark .panel-heading { background-color: #313131; border-color: #444; color: #e0e0e0; }
+html.dark .panel-footer { background-color: #252525; border-top-color: #444; color: #e0e0e0; }
+html.dark .panel-title { color: #e0e0e0; }
+html.dark .panel-title > a, html.dark .panel-title > small, html.dark .panel-title > .small, html.dark .panel-title > small > a, html.dark .panel-title > .small > a { color: inherit; }
+html.dark .panel-body { color: #e0e0e0; }
+html.dark .panel-default { border-color: #444; }
+html.dark .panel-default > .panel-heading { background-color: #313131; border-color: #444; color: #e0e0e0; }
+html.dark .panel-default > .panel-heading .badge { background-color: #e0e0e0; color: #313131; }
+html.dark .panel-primary { border-color: #204d74; }
+html.dark .panel-primary > .panel-heading { background-color: #296288; border-color: #204d74; color: #fff; }
+html.dark .panel-primary > .panel-heading .badge { background-color: #fff; color: #296288; }
+html.dark .panel-success { border-color: #2e5a2e; }
+html.dark .panel-success > .panel-heading { background-color: #3d7a3d; border-color: #2e5a2e; color: #d9f0d9; }
+html.dark .panel-success > .panel-heading .badge { background-color: #d9f0d9; color: #3d7a3d; }
+html.dark .panel-info { border-color: #265a7a; }
+html.dark .panel-info > .panel-heading { background-color: #31708f; border-color: #265a7a; color: #d9edf7; }
+html.dark .panel-info > .panel-heading .badge { background-color: #d9edf7; color: #31708f; }
+html.dark .panel-warning { border-color: #6b5320; }
+html.dark .panel-warning > .panel-heading { background-color: #aa7f23; border-color: #6b5320; color: #fcf8e3; }
+html.dark .panel-warning > .panel-heading .badge { background-color: #fcf8e3; color: #aa7f23; }
+html.dark .panel-danger { border-color: #843534; }
+html.dark .panel-danger > .panel-heading { background-color: #a94442; border-color: #843534; color: #f2dede; }
+html.dark .panel-danger > .panel-heading .badge { background-color: #f2dede; color: #a94442; }
+html.dark .panel > .panel-heading + .panel-collapse > .panel-body,
+html.dark .panel > .panel-heading + .panel-collapse > .list-group { border-top-color: #444; }
+html.dark .panel > .panel-footer + .panel-collapse > .panel-body { border-bottom-color: #444; }
+html.dark .panel > .table, html.dark .panel > .table-responsive > .table, html.dark .panel > .panel-collapse > .table { background-color: transparent; }
+html.dark .panel > .table > tbody > tr > td, html.dark .panel > .table > tbody > tr > th,
+html.dark .panel > .table > tfoot > tr > td, html.dark .panel > .table > tfoot > tr > th,
+html.dark .panel > .table > thead > tr > td, html.dark .panel > .table > thead > tr > th { border-top-color: #444; }
+html.dark .panel > .table-bordered, html.dark .panel > .table-bordered > tbody > tr > td,
+html.dark .panel > .table-bordered > tbody > tr > th, html.dark .panel > .table-bordered > tfoot > tr > td,
+html.dark .panel > .table-bordered > tfoot > tr > th, html.dark .panel > .table-bordered > thead > tr > td,
+html.dark .panel > .table-bordered > thead > tr > th { border-color: #444; }
+html.dark .panel > .table-striped > tbody > tr:nth-of-type(odd) { background-color: #252525; }
+html.dark .panel > .list-group .list-group-item { background-color: transparent; border-color: #444; color: #e0e0e0; }
+html.dark .panel > .list-group .list-group-item-heading { color: #e0e0e0; }
+html.dark .panel > .list-group .list-group-item-text { color: #aaa; }
+html.dark .panel-group .panel + .panel { margin-top: 5px; }
+
+/* ===== pre ===== */
+html.dark pre { background-color: #252525; border-color: #444; color: #e0e0e0; }
+html.dark pre code { background-color: transparent; color: inherit; }
+html.dark pre code .hljs-comment, html.dark pre code .hljs-quote { color: #7f7f7f; }
+html.dark .pre-scrollable { scrollbar-color: #555 #252525; }
+
+/* ===== code ===== */
+html.dark code { color: #e0a0a0; background-color: #3a2a2a; }
+html.dark a > code { color: #8bc0ff; }
