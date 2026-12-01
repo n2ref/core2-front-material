@@ -337,6 +337,10 @@ table.sTable > tfoot > tr > td {
     font-size: 12px;
     padding: 5px;
 }
+table.sTable > tbody > tr > th,
+table.sTable > tbody > tr > td {
+    vertical-align: top;
+}
 table.sTable > tfoot > tr > td {
     border-bottom: 0;
     background-color: #F3F5F5;
@@ -415,6 +419,7 @@ tr.headerText td {
     border-bottom-width: 2px!important;
     border-right: 0;
     border-left: 0;
+    vertical-align: top;
 }
 tr.headerText td[onclick]:hover {text-decoration: underline}
 tr.headerText .input {height: auto}
@@ -2624,7 +2629,7 @@ table.coreui-table > tfoot > tr > td {
     border-top: 1px solid #DDDDDD;
     line-height: 1.42857;
     padding: 5px;
-    vertical-align: middle;
+    vertical-align: top;
 }
 /*table.coreui-table > thead > tr.table-control-panel > td  {padding: 8px;}*/
 table.coreui-table > thead > tr.table-service-panel > td  {padding: 5px;}
@@ -2650,7 +2655,7 @@ table.coreui-table > tbody > tr > td .checked-row input[type="checkbox"] {
 }
 table.coreui-table > thead > tr > th {
     border-bottom: 2px solid #D2D2D2;
-    vertical-align: middle;
+    vertical-align: top;
     text-align: left;
 }
 table.coreui-table .pointer {cursor: pointer}
