@@ -28,7 +28,7 @@
   --bs-gray-700: #495057;
   --bs-gray-800: #343a40;
   --bs-gray-900: #212529;
-  --bs-primary: #3076de;
+  --bs-primary: #2a6ed4;
   --bs-secondary: #ffffff;
   --bs-success: #198754;
   --bs-info: #46b8da;
@@ -146,7 +146,7 @@ html {
 }
 body {
   margin: 0;
-  font-family: var(--bs-body-font-family);
+  /*font-family: var(--bs-body-font-family);*/
   font-size: 1rem;
   font-weight: var(--bs-body-font-weight);
   line-height: var(--bs-body-line-height);
