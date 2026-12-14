@@ -982,7 +982,7 @@ table.calendar {
 .servicePanel .button,
 .servicePanel .core-list-delete,
 .servicePanel .core-list-add {
-    height: 27px;
+    height: 30px;
     padding: 0 12px;
     line-height: 25px;
     font-size: 12px;
